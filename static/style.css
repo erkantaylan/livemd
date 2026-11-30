@@ -204,10 +204,18 @@ body.sidebar-resizing embed {
 }
 
 .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
     font-weight: 650;
     font-size: 13px;
     letter-spacing: 0.01em;
     color: var(--ink);
+}
+
+.logo-mark {
+    display: block;
+    flex-shrink: 0;
 }
 
 .header-right {

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="707 265 586 586" fill="none" stroke-width="25" stroke-linecap="round" stroke-linejoin="round">
+  <title>LiveMD</title>
+  <!-- An eye (viewing) whose iris is a refresh arrow (live reload) around a
+       markdown "#". Transparent background; colours are fixed, not themed. -->
+  <g stroke="#5C25A5">
+    <path d="M734 558 C840 369 1160 369 1266 558 C1160 747 840 747 734 558 Z"/>
+    <path d="M1124.6 627.1 A142.5 142.5 0 1 1 1141.1 577.8"/>
+    <path d="M1110 550 L1141 581 L1172 550"/>
+  </g>
+  <path stroke="#FD7466" d="M984.5 490 L954.5 628 M1045.5 490 L1015.5 628 M941 527.5 H1069 M929 588 H1058"/>
+</svg>

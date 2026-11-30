@@ -1,3 +1,5 @@
+<p align="center"><img src="static/logo.svg" alt="" width="128"></p>
+
 # LiveMD
 
 Live file viewer with syntax highlighting, powered by CLI file watching.
