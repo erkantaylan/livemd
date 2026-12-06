@@ -788,12 +788,60 @@ a.button {
     color: var(--ink);
 }
 
+/* An inbox row is two lines: the name gets the full width, and when and how
+   big sit under it. Side by side, the date and size never gave way, so it was
+   the name — the one thing you scan the list for — that got cut. */
+.inbox-file {
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+
+.inbox-file .file-icon {
+    align-self: flex-start;
+    height: 18px;
+}
+
+.inbox-file .file-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+/* A name too long for the row loses its middle: see splitName and
+   markCutNames. The head clips at the exact pixel and fades out, and the
+   "…" belongs to the tail, so the two halves meet with no gap between. */
+.inbox-name {
+    display: flex;
+}
+
+.inbox-name .name-head {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: clip;
+}
+
+.inbox-name.is-cut .name-head {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 1em), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 1em), transparent);
+}
+
+.inbox-name .name-tail {
+    flex: 0 0 auto;
+}
+
+.inbox-name.is-cut .name-tail::before {
+    content: "…";
+}
+
 .inbox-meta {
-    flex-shrink: 0;
     font-size: 11px;
+    line-height: 1.3;
     color: var(--ink-faint);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 /* Feedback from the last action in the tab, above the list it changed. */

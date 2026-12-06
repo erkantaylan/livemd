@@ -2022,6 +2022,30 @@
         return list;
     }
 
+    // splitName cuts a file name in two so a name too long for the row loses
+    // its middle, not its end: the extension and the last few characters
+    // before it — "-v2", "-final", a date — are often what tells two dropped
+    // files apart. The head gives way; the tail always shows.
+    function splitName(name) {
+        const dot = name.lastIndexOf('.');
+        const ext = dot > 0 ? name.length - dot : 0;
+        const cut = name.length - Math.min(ext + 6, name.length);
+        if (cut < 6) return escapeHtml(name);
+        return `<span class="name-head">${escapeHtml(name.slice(0, cut))}</span><span class="name-tail">${escapeHtml(name.slice(cut))}</span>`;
+    }
+
+    // markCutNames flags the names whose head no longer fits. CSS's own
+    // ellipsis drops whole characters and leaves the remainder as blank space
+    // before the tail, which in a file name reads as a space that isn't there;
+    // so the head clips exactly and the "…" goes on only where it is true.
+    function markCutNames() {
+        inboxList.querySelectorAll('.name-head').forEach(head => {
+            head.parentElement.classList.toggle('is-cut', head.scrollWidth > head.clientWidth);
+        });
+    }
+    // Widening the sidebar can un-cut a name, and narrowing it cut one.
+    new ResizeObserver(markCutNames).observe(inboxList);
+
     function renderInboxList() {
         inboxCount.textContent = inboxFiles.length ? String(inboxFiles.length) : '';
         inboxCount.classList.toggle('is-hidden', !inboxFiles.length);
@@ -2049,12 +2073,16 @@
             return `
                 <div class="file-item inbox-file ${pathsEqual(f.path, activeFile) ? 'active' : ''}" data-path="${escapeHtml(f.path)}" tabindex="0">
                     <span class="file-icon">${iconHtml}</span>
-                    <span class="file-name" title="${escapeHtml(f.path)}">${escapeHtml(f.name)}</span>
-                    <span class="inbox-meta" title="${escapeHtml(exact)}" data-time="${escapeHtml(f.modTime)}" data-size="${humanSize(f.size)}">${escapeHtml(relativeTime(f.modTime))} · ${humanSize(f.size)}</span>
+                    <span class="file-info">
+                        <span class="file-name inbox-name" title="${escapeHtml(f.path)}">${splitName(f.name)}</span>
+                        <span class="inbox-meta" title="${escapeHtml(exact)}" data-time="${escapeHtml(f.modTime)}" data-size="${humanSize(f.size)}">${escapeHtml(relativeTime(f.modTime))} · ${humanSize(f.size)}</span>
+                    </span>
                     <button class="file-trash" data-path="${escapeHtml(f.path)}" title="Move to trash" aria-label="Move ${escapeHtml(f.name)} to trash">${trashIcon}</button>
                 </div>
             `;
         }).join('');
+
+        markCutNames();
 
         inboxList.querySelectorAll('.inbox-file').forEach(el => {
             el.addEventListener('click', e => {
